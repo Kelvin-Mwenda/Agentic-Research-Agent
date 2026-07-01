@@ -1,0 +1,22 @@
+{
+  "checklists":[
+    {"id":"problem_validation","minimum_completion_percent":85,"items":[
+      {"id":"problem_is_real","required":true,"weight":20},{"id":"problem_is_frequent","required":true,"weight":15},{"id":"problem_is_painful","required":true,"weight":15},{"id":"workaround_exists","required":true,"weight":10},{"id":"user_language_captured","required":true,"weight":10},{"id":"counterevidence_reviewed","required":true,"weight":15},{"id":"root_cause_distinguished","required":false,"weight":15}
+    ]},
+    {"id":"user_validation","minimum_completion_percent":85,"items":[
+      {"id":"segments_defined","required":true,"weight":15},{"id":"real_user_evidence","required":true,"weight":25},{"id":"current_solution_known","required":true,"weight":15},{"id":"buyer_and_user_known","required":true,"weight":10},{"id":"adoption_barriers_known","required":true,"weight":15},{"id":"willingness_to_pay_tested","required":true,"weight":20}
+    ]},
+    {"id":"market_validation","minimum_completion_percent":80,"items":[
+      {"id":"demand_evidence","required":true,"weight":20},{"id":"market_estimate_transparent","required":true,"weight":20},{"id":"reachable_segment_defined","required":true,"weight":15},{"id":"spend_behavior_evidence","required":true,"weight":15},{"id":"timing_and_trends_assessed","required":false,"weight":10},{"id":"geographic_constraints_assessed","required":true,"weight":20}
+    ]},
+    {"id":"feasibility_validation","minimum_completion_percent":80,"items":[
+      {"id":"mvp_architecture_defined","required":true,"weight":20},{"id":"critical_dependencies_available","required":true,"weight":20},{"id":"cost_range_estimated","required":true,"weight":15},{"id":"security_privacy_assessed","required":true,"weight":15},{"id":"operational_model_defined","required":true,"weight":15},{"id":"skill_gaps_known","required":false,"weight":15}
+    ]},
+    {"id":"revenue_validation","minimum_completion_percent":80,"items":[
+      {"id":"pricing_hypothesis_defined","required":true,"weight":20},{"id":"willingness_to_pay_evidence","required":true,"weight":25},{"id":"unit_economics_estimated","required":true,"weight":20},{"id":"acquisition_path_defined","required":true,"weight":15},{"id":"retention_assumption_tested","required":false,"weight":20}
+    ]},
+    {"id":"risk_validation","minimum_completion_percent":90,"items":[
+      {"id":"market_risk_assessed","required":true,"weight":15},{"id":"technical_risk_assessed","required":true,"weight":15},{"id":"legal_privacy_risk_assessed","required":true,"weight":20},{"id":"financial_risk_assessed","required":true,"weight":15},{"id":"competitive_risk_assessed","required":true,"weight":15},{"id":"critical_risks_mitigated","required":true,"weight":20}
+    ]}
+  ]
+}

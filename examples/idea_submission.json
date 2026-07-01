@@ -1,0 +1,11 @@
+{
+  "idea_name": "Retail WhatsApp Operations Assistant",
+  "problem_statement": "Small retail shop owners struggle to track stock, daily sales and customer debts across paper notes, memory and WhatsApp conversations, causing stock-outs and inaccurate business visibility.",
+  "proposed_solution": "A WhatsApp-first assistant that captures daily sales, tracks stock and customer debts, and sends simple daily summaries and stock alerts.",
+  "target_users": ["small retail shop owners", "informal retailers"],
+  "geography": "Kenya",
+  "current_alternatives": ["paper notebooks", "Excel", "manual memory", "POS systems"],
+  "revenue_hypothesis": "monthly subscription plus optional payments or supplier integrations",
+  "constraints": ["mobile-first", "low training time", "price-sensitive users"],
+  "owner_id": "founder_demo"
+}

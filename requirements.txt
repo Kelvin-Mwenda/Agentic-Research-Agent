@@ -1,0 +1,7 @@
+fastapi[standard]
+pydantic>=2
+pydantic-settings
+psycopg[binary]
+httpx
+langgraph
+python-dotenv

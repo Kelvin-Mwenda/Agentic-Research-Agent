@@ -1,0 +1,62 @@
+{
+  "name": "Agentic Research - Human Approval Bridge",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agentic-research/approvals/:project_id",
+        "responseMode": "responseNode"
+      },
+      "id": "1",
+      "name": "Approval Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "agentic-research-approval"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body ?? {};\nconst required = ['checkpoint_id','decision','reviewer_id'];\nconst missing = required.filter(k => !body[k]);\nif (missing.length) throw new Error(`Missing required fields: ${missing.join(', ')}`);\nif (!['approved','rejected','changes_requested'].includes(body.decision)) throw new Error('Invalid decision');\nreturn [{json: {project_id: $json.params.project_id, ...body}}];"
+      },
+      "id": "2",
+      "name": "Validate Approval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ORCHESTRATOR_URL + '/v1/projects/' + $json.project_id + '/approvals' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ checkpoint_id: $json.checkpoint_id, decision: $json.decision, reviewer_id: $json.reviewer_id, notes: $json.notes || '', decision_payload: $json.decision_payload || {} }) }}"
+      },
+      "id": "3",
+      "name": "Record Approval",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'recorded', result: $json }) }}"
+      },
+      "id": "4",
+      "name": "Respond to Reviewer",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Approval Webhook": {"main": [[{"node": "Validate Approval", "type": "main", "index": 0}]]},
+    "Validate Approval": {"main": [[{"node": "Record Approval", "type": "main", "index": 0}]]},
+    "Record Approval": {"main": [[{"node": "Respond to Reviewer", "type": "main", "index": 0}]]}
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "versionId": "1"
+}

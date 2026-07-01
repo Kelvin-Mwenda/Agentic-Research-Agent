@@ -1,0 +1,65 @@
+{
+  "name": "Agentic Research - Idea Intake Bridge",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agentic-research/ideas",
+        "responseMode": "responseNode",
+        "options": {"responseHeaders": {"entries": [{"name": "Content-Type", "value": "application/json"}]}}
+      },
+      "id": "1",
+      "name": "Idea Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "agentic-research-idea-intake"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body ?? $json;\nconst required = ['idea_name','problem_statement','proposed_solution','target_users'];\nconst missing = required.filter((k) => body[k] === undefined || body[k] === '' || (Array.isArray(body[k]) && body[k].length === 0));\nif (missing.length) throw new Error(`Missing required fields: ${missing.join(', ')}`);\nreturn [{ json: body }];"
+      },
+      "id": "2",
+      "name": "Validate Intake Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ORCHESTRATOR_URL + '/v1/projects' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {"timeout": 30000}
+      },
+      "id": "3",
+      "name": "Create Project in Orchestrator",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'accepted', project: $json }) }}",
+        "options": {"responseCode": 201}
+      },
+      "id": "4",
+      "name": "Respond to Founder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Idea Intake Webhook": {"main": [[{"node": "Validate Intake Payload", "type": "main", "index": 0}]]},
+    "Validate Intake Payload": {"main": [[{"node": "Create Project in Orchestrator", "type": "main", "index": 0}]]},
+    "Create Project in Orchestrator": {"main": [[{"node": "Respond to Founder", "type": "main", "index": 0}]]}
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "versionId": "1"
+}

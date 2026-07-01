@@ -1,0 +1,24 @@
+{
+  "scales":{"min":0,"max":100},
+  "scores":{
+    "validation_score":{"formula":"sum(dimension_score * weight)","dimensions":{"problem_severity":0.16,"problem_frequency":0.10,"user_evidence":0.12,"willingness_to_pay":0.10,"market_attractiveness":0.10,"competitive_differentiation":0.08,"feasibility":0.10,"revenue_potential":0.08,"scalability":0.06,"risk_manageability":0.10}},
+    "evidence_score":{"formula":"0.35*source_quality + 0.25*source_diversity + 0.20*freshness + 0.20*claim_traceability"},
+    "confidence_score":{"formula":"0.40*evidence_score + 0.25*experiment_strength + 0.20*cross_source_agreement + 0.15*sample_relevance"},
+    "risk_score":{"formula":"100 - normalized(sum(open_risk_likelihood * impact * detectability))"},
+    "readiness_score":{"formula":"0.55*validation_score + 0.25*evidence_score + 0.20*confidence_score"}
+  },
+  "hard_gates":[
+    {"id":"problem_verified","rule":"problem_severity >= 60 && problem_frequency >= 50","failure_outcome":"further_research_required_or_reject"},
+    {"id":"real_user_evidence","rule":"user_evidence >= 55","failure_outcome":"further_research_required"},
+    {"id":"evidence_quality","rule":"evidence_score >= 60","failure_outcome":"further_research_required"},
+    {"id":"critical_risk","rule":"critical_unmitigated_risks == 0","failure_outcome":"redesign_or_reject"},
+    {"id":"monetization_path","rule":"willingness_to_pay >= 45 || verified_non_monetary_strategic_value == true","failure_outcome":"pivot_or_research_required"}
+  ],
+  "thresholds":[
+    {"recommendation":"proceed","when":"validation_score >= 75 && evidence_score >= 70 && confidence_score >= 65 && hard_gates_pass"},
+    {"recommendation":"proceed_with_changes","when":"validation_score >= 65 && validation_score < 75 && hard_gates_pass"},
+    {"recommendation":"further_research_required","when":"validation_score >= 50 && validation_score < 65 || evidence_score < 60"},
+    {"recommendation":"pivot","when":"problem_severity >= 60 && (willingness_to_pay < 45 || competitive_differentiation < 40)"},
+    {"recommendation":"reject","when":"validation_score < 40 || critical_unmitigated_risks > 0"}
+  ]
+}
